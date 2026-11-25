@@ -1385,8 +1385,8 @@
       canvas.width = W; canvas.height = H;
       layer.width = W; layer.height = H;
     };
-    // Öncelik gerçek fotoğraf; yüklenene kadar ya da yüklenemezse çizim sahnesi
-    const sceneFn = (name) => (F.photoScene && F.photoScene(name)) || (F.SCENES2D && F.SCENES2D[name]) || SCENES[name];
+    // Nota kemeri: yalnizca Wikimedia fotografi (kodla cizilmis sahne kullanilmaz)
+    const sceneFn = (name) => (F.photoScene && F.photoScene(name)) || F.blankNoteScene || (() => {});
     this.render = function (dt, t, w) {
       const order = [0, 1, 2].filter((i) => w[i] > 0.002).sort((a, b) => w[b] - w[a]);
       if (!order.length) return;
