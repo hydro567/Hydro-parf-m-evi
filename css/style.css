@@ -1729,3 +1729,7 @@ body.is-ready .hero__perfumes { opacity: 1; transform: none; }
   .nav { top: 62px; transform: translateX(-50%) scale(.84); }
   .nav a { padding: 6px 9px; font-size: 7.2px; }
 }
+
+/* Marka monogrami (eski mizrak logosunun yerine) */
+.hydro-mono { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; font: italic 400 32px/1 var(--serif); color: var(--gold); text-shadow: 0 0 6px rgba(104,219,224,.25); }
+.hydro-mono--loader { width: 120px; height: 90px; font-size: 92px; margin-bottom: 2px; animation: tridentFloat 3.2s ease-in-out infinite; }

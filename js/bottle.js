@@ -7,9 +7,7 @@
   'use strict';
   const F = window.FARO = window.FARO || {};
   const TAU = Math.PI * 2;
-  const hydroLogoImage = new Image();
-  hydroLogoImage.src = 'hydro-trident.png';
-  F.hydroLogoImage = hydroLogoImage;
+  F.hydroLogoImage = null; // etiket logosu: italik H monogram
 
   /* Şişe ölçüleri (dünya birimi) */
   const BW = 1.34, BH = 1.62, BD = 0.66;      // gövde
@@ -30,12 +28,11 @@
 
   function drawMonogram(x, cx, cy, s, gold) {
     x.save();
-    x.translate(cx, cy);
-    x.strokeStyle = gold;
-    x.lineWidth = s * 0.055;
-    x.lineCap = 'round';
-    x.beginPath(); x.moveTo(-s * 0.42, s * 0.28); x.lineTo(-s * 0.25, -s * 0.3); x.moveTo(0, s * 0.3); x.lineTo(0, -s * 0.48); x.moveTo(s * 0.42, s * 0.28); x.lineTo(s * 0.25, -s * 0.3); x.stroke();
-    x.beginPath(); x.moveTo(-s * 0.38, s * 0.28); x.lineTo(s * 0.38, s * 0.28); x.moveTo(s * 0.38, s * 0.28); x.lineTo(s * 0.27, s * 0.52); x.stroke();
+    x.fillStyle = gold;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.font = 'italic 400 ' + Math.round(s * 1.05) + 'px Newsreader, Georgia, serif';
+    x.fillText('H', cx, cy + s * 0.04);
     x.restore();
   }
   F.drawMonogram = drawMonogram;
@@ -323,7 +320,6 @@
 
     // logo ve yazı tipleri geç yüklenirse etiketleri yeniden bas
     const refreshLabels = () => forms.forEach((f) => f.refreshLabel());
-    if (!hydroLogoImage.complete) hydroLogoImage.onload = refreshLabels;
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshLabels);
 
     const PRESS_DEPTH = 0.085;
