@@ -33,19 +33,33 @@
   });
   F.NOTE_PHOTOS = LIST;
 
+  function pic(src, onok) {
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = onok;
+    im.src = src;
+    return im;
+  }
   function load(name) {
     const p = LIST[name];
     if (!p || p.img) return;
-    p.img = new Image();
-    p.img.decoding = 'async';
-    p.img.onload = function () { p.ready = true; };
-    p.img.src = p.url;
+    p.smallImg = pic(p.small, function () { p.smallReady = true; });   // hizli: kucuk fotograf
+    p.img = pic(p.url, function () { p.ready = true; });                // keskin: buyuk fotograf
   }
   F.preloadNotePhotos = function (names) { (names || []).forEach(load); };
+  // Tum nota fotograflarini sayfa acilir acilmaz indir: koku degisince bekleme olmasin
+  Object.keys(LIST).forEach(load);
 
   /* Fotoğrafı kemeri dolduracak şekilde çizer: çok yavaş yaklaşma + alt kenarda hafif karartma */
+  function blank(c, W, H) {
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0d1f22'); g.addColorStop(1, '#050b0c');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+  F.blankNoteScene = function (c, W, H) { blank(c, W, H); };
   function draw(c, W, H, t, p) {
-    const img = p.img;
+    const img = p.ready ? p.img : (p.smallReady ? p.smallImg : null);
+    if (!img) { blank(c, W, H); return; }
     const iw = img.naturalWidth, ih = img.naturalHeight;
     const zoom = 1.05 + 0.03 * Math.sin(t * 0.16);
     const s = Math.max(W / iw, H / ih) * zoom;
@@ -64,12 +78,12 @@
     c.fillRect(0, 0, W, H);
   }
 
-  /* Fotoğraf hazırsa sahne fonksiyonu döner; değilse null (art.js çizime düşer) */
+  /* Her nota icin her zaman Wikimedia fotografi cizilir (kodla cizilmis sahne yok).
+     Fotograf inene kadar koyu bir zemin gosterilir, once kucuk sonra buyuk fotograf gelir. */
   F.photoScene = function (name) {
     const p = LIST[name];
     if (!p) return null;
     if (!p.img) load(name);
-    if (!p.ready) return null;
     return p.scene || (p.scene = (c, W, H, t) => draw(c, W, H, t, p));
   };
 })();
